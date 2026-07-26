@@ -43,17 +43,23 @@ describe("preview mode", () => {
     vi.unstubAllEnvs();
   });
 
-  it("is forced off in production even if env asks for preview", () => {
+  it("enables when ADMIN_UI_PREVIEW is set, including production", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("ADMIN_UI_PREVIEW", "true");
-    vi.stubEnv("NEXT_PUBLIC_ADMIN_UI_PREVIEW", "true");
-    expect(isPreviewMode()).toBe(false);
+    expect(isPreviewMode()).toBe(true);
   });
 
-  it("can enable preview outside production", () => {
+  it("enables via NEXT_PUBLIC_ADMIN_UI_PREVIEW", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("ADMIN_UI_PREVIEW", "true");
+    vi.stubEnv("NEXT_PUBLIC_ADMIN_UI_PREVIEW", "true");
     expect(isPreviewMode()).toBe(true);
+  });
+
+  it("is off when preview env flags are unset", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("ADMIN_UI_PREVIEW", "");
+    vi.stubEnv("NEXT_PUBLIC_ADMIN_UI_PREVIEW", "");
+    expect(isPreviewMode()).toBe(false);
   });
 });
 

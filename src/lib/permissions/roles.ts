@@ -17,11 +17,8 @@ export const SESSION_COOKIE_NAME =
 
 export const SESSION_HOURS = Number(process.env.ADMIN_SESSION_EXPIRES_HOURS || 10);
 
-/** Preview UI bypass — forced off in production. */
+/** UI preview / open-login bypass (no Firebase session required). */
 export function isPreviewMode(): boolean {
-  if (process.env.NODE_ENV === "production") {
-    return false;
-  }
   return (
     process.env.ADMIN_UI_PREVIEW === "true" ||
     process.env.NEXT_PUBLIC_ADMIN_UI_PREVIEW === "true"

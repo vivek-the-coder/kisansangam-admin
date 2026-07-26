@@ -4,22 +4,7 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  GoogleAuthProvider,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-} from "firebase/auth";
-import { getClientAuth, isFirebaseClientConfigured } from "@/lib/firebase/client";
-import { loginSchema, type LoginFormValues } from "@/features/auth/schemas/login.schema";
-
-function canUsePreviewAuth() {
-  return (
-    process.env.NEXT_PUBLIC_ADMIN_UI_PREVIEW === "true" &&
-    process.env.NODE_ENV !== "production"
-  );
-}
+import { type LoginFormValues } from "@/features/auth/schemas/login.schema";
 
 const ASSET = "/figma-assets/admin-login";
 
@@ -38,38 +23,14 @@ const FEATURES = [
   "View reports and platform analytics",
 ] as const;
 
-async function exchangeSession(idToken: string) {
-  const sessionRes = await fetch("/api/auth/session", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ idToken }),
-  });
-  const payload = (await sessionRes.json().catch(() => ({}))) as {
-    error?: string;
-    code?: string;
-  };
-  if (!sessionRes.ok) {
-    try {
-      await signOut(getClientAuth());
-    } catch {
-      // ignore
-    }
-    throw new Error(payload.error || "Session could not be created");
-  }
-}
-
 export function AdminLoginScreen() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next") || "/dashboard";
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState<"email" | "google" | "preview" | null>(
-    null,
-  );
+  const [submitting, setSubmitting] = useState(false);
 
   const form = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
@@ -78,73 +39,14 @@ export function AdminLoginScreen() {
     },
   });
 
-  async function finishLogin(idToken: string) {
-    await exchangeSession(idToken);
-    router.replace(nextPath.startsWith("/") ? nextPath : "/dashboard");
+  function goToDashboard() {
+    setSubmitting(true);
+    const dest = nextPath.startsWith("/") ? nextPath : "/dashboard";
+    router.replace(dest);
     router.refresh();
   }
 
-  async function onSubmit(values: LoginFormValues) {
-    setError(null);
-    setSubmitting("email");
-    try {
-      if (canUsePreviewAuth() && !isFirebaseClientConfigured()) {
-        router.replace("/dashboard");
-        return;
-      }
-
-      const credential = await signInWithEmailAndPassword(
-        getClientAuth(),
-        values.email,
-        values.password,
-      );
-      const idToken = await credential.user.getIdToken(true);
-      await finishLogin(idToken);
-    } catch (err) {
-      console.error(err);
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to sign in. Check credentials and admin role claims.",
-      );
-    } finally {
-      setSubmitting(null);
-    }
-  }
-
-  async function onGoogleSignIn() {
-    setError(null);
-    setSubmitting("google");
-    try {
-      if (!isFirebaseClientConfigured()) {
-        throw new Error("Firebase web app is not configured.");
-      }
-      const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: "select_account" });
-      const credential = await signInWithPopup(getClientAuth(), provider);
-      const idToken = await credential.user.getIdToken(true);
-      await finishLogin(idToken);
-    } catch (err) {
-      console.error(err);
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Google sign-in failed. Use an authorized company account.",
-      );
-    } finally {
-      setSubmitting(null);
-    }
-  }
-
-  async function onPreviewContinue() {
-    if (!canUsePreviewAuth()) {
-      return;
-    }
-    setSubmitting("preview");
-    router.replace("/dashboard");
-  }
-
-  const busy = submitting !== null;
+  const busy = submitting;
 
   return (
     <div
@@ -225,7 +127,10 @@ export function AdminLoginScreen() {
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto overscroll-contain px-4 py-6 sm:px-8 sm:py-8 lg:px-10">
           <div className="flex w-full max-w-[480px] flex-col items-center gap-4">
             <form
-              onSubmit={form.handleSubmit(onSubmit)}
+              onSubmit={(event) => {
+                event.preventDefault();
+                goToDashboard();
+              }}
               className="flex w-full flex-col gap-6 rounded-2xl bg-white p-6 shadow-login sm:gap-8 sm:rounded-3xl sm:p-10 lg:p-12"
               data-node-id="1:38"
             >
@@ -339,43 +244,14 @@ export function AdminLoginScreen() {
                 </button>
               </div>
 
-              {error ? <p className="text-sm font-medium text-status-danger">{error}</p> : null}
-
               <div className="flex w-full flex-col gap-3 sm:gap-4">
                 <button
                   type="submit"
                   disabled={busy}
                   className="flex h-12 w-full items-center justify-center rounded-xl bg-brand-forest text-base font-bold text-white disabled:opacity-70 sm:h-14 sm:text-lg"
                 >
-                  {submitting === "email" ? "Signing in…" : "Login to Dashboard"}
+                  {busy ? "Opening…" : "Login to Dashboard"}
                 </button>
-
-                <p className="w-full text-center text-sm font-normal text-ink-gray">
-                  Secure access only for authorized staff
-                </p>
-              </div>
-
-              <div className="flex w-full flex-col items-center gap-2 border-t border-line-soft pt-4">
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={onGoogleSignIn}
-                  className="text-sm font-semibold text-ink-gray underline-offset-2 hover:underline disabled:opacity-70"
-                >
-                  {submitting === "google" ? "Connecting Google…" : "Continue with Google"}
-                </button>
-                {canUsePreviewAuth() ? (
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={onPreviewContinue}
-                    className="text-sm font-semibold text-brand-primary underline-offset-2 hover:underline disabled:opacity-70"
-                  >
-                    {submitting === "preview"
-                      ? "Opening preview…"
-                      : "Continue in UI preview mode"}
-                  </button>
-                ) : null}
               </div>
             </form>
 
