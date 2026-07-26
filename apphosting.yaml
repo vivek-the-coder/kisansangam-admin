@@ -1,0 +1,8 @@
+# firebase-app-hosting config placeholder for KisanSangam admin
+runConfig:
+  runtime: nodejs22
+  env:
+    - variable: ADMIN_UI_PREVIEW
+      value: "false"
+      availability:
+        - RUNTIME

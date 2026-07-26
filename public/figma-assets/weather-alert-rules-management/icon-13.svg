@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="snowflake" clip-path="url(#clip0_0_37)">
+<path id="Vector" d="M5.83324 11.6667L5.10402 10.2083L3.49972 10.5M5.83324 2.33333L5.10402 3.79167L3.49972 3.5M8.16676 11.6667L8.89599 10.2083L10.5003 10.5M8.16676 2.33333L8.89599 3.79167L10.5003 3.5M9.9169 12.25L8.16676 8.75M8.16676 8.75H5.83324M8.16676 8.75L9.04183 7M5.83324 8.75L4.0831 12.25M5.83324 8.75L4.95817 7M9.04183 7L8.16676 5.25M9.04183 7H12.8338M4.95817 7H1.1662M4.95817 7L5.83324 5.25M9.9169 1.75L8.16676 5.25M8.16676 5.25H5.83324M5.83324 5.25L4.0831 1.75M11.667 5.83333L10.792 7L11.667 8.16667M2.33296 5.83333L3.20803 7L2.33296 8.16667" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+</g>
+<defs>
+<clipPath id="clip0_0_37">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

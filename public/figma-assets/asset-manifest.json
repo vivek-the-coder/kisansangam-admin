@@ -1,0 +1,51 @@
+{
+  "login": {
+    "slug": "admin-login",
+    "nodeId": "1:2",
+    "assets": [
+      { "name": "illustration", "file": "illustration.png", "usage": "Left panel hero image" },
+      { "name": "leaf", "file": "leaf.svg", "usage": "Brand mark" },
+      { "name": "check", "file": "check.svg", "usage": "Feature list checkmarks" },
+      { "name": "mail", "file": "mail.svg", "usage": "Email field icon" },
+      { "name": "lock", "file": "lock.svg", "usage": "Password field icon" },
+      { "name": "eye", "file": "eye.svg", "usage": "Password visibility toggle" },
+      { "name": "users", "file": "users.svg", "usage": "Role select icon" },
+      { "name": "chevron-down", "file": "chevron-down.svg", "usage": "Role select chevron" },
+      { "name": "shield-check", "file": "shield-check.svg", "usage": "Footer security badge" },
+      { "name": "export", "file": "export.png", "usage": "Full-frame Figma export reference" }
+    ]
+  },
+  "dashboard": {
+    "slug": "admin-overview-dashboard",
+    "nodeId": "1:84",
+    "assets": [
+      { "name": "avatar", "file": "avatar.png", "usage": "Header profile photo" },
+      { "name": "leaf", "file": "leaf.svg", "usage": "Sidebar brand mark" },
+      { "name": "layout-dashboard", "file": "layout-dashboard.svg", "usage": "Nav icon" },
+      { "name": "users", "file": "users.svg", "usage": "Nav icon" },
+      { "name": "credit-card", "file": "credit-card.svg", "usage": "Nav / quick action icon" },
+      { "name": "banknote", "file": "banknote.svg", "usage": "Nav icon" },
+      { "name": "briefcase", "file": "briefcase.svg", "usage": "Nav icon" },
+      { "name": "microscope", "file": "microscope.svg", "usage": "Nav icon" },
+      { "name": "map", "file": "map.svg", "usage": "Nav icon" },
+      { "name": "database", "file": "database.svg", "usage": "Nav icon" },
+      { "name": "search", "file": "search.svg", "usage": "Header search" },
+      { "name": "chevron-down", "file": "chevron-down.svg", "usage": "Date filter" },
+      { "name": "download", "file": "download.svg", "usage": "Export button" },
+      { "name": "bell", "file": "bell.svg", "usage": "Notifications" },
+      { "name": "notif-dot", "file": "notif-dot.svg", "usage": "Unread indicator" },
+      { "name": "arrow-up", "file": "arrow-up.svg", "usage": "Metric trend" },
+      { "name": "test-tube", "file": "test-tube.svg", "usage": "Urgent soil alert" },
+      { "name": "chevron-right", "file": "chevron-right.svg", "usage": "Alert affordance" },
+      { "name": "file-check", "file": "file-check.svg", "usage": "Document verification alert" },
+      { "name": "credit-card-urgent", "file": "credit-card-urgent.svg", "usage": "Failed payments alert" },
+      { "name": "map-pin", "file": "map-pin.svg", "usage": "Land listing alert" },
+      { "name": "user-plus", "file": "user-plus.svg", "usage": "Add employee action" },
+      { "name": "calendar", "file": "calendar.svg", "usage": "Assign soil test action" },
+      { "name": "shield-check", "file": "shield-check.svg", "usage": "Verify documents action" },
+      { "name": "file-spreadsheet", "file": "file-spreadsheet.svg", "usage": "Export revenue action" },
+      { "name": "credit-card-quick", "file": "credit-card-quick.svg", "usage": "Manage subscriptions action" },
+      { "name": "export", "file": "export.png", "usage": "Full-frame Figma export reference" }
+    ]
+  }
+}

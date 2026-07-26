@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ks-forest: #1a3a1e;
+  --ks-deep: #144517;
+  --ks-primary: #1b5e20;
+  --ks-mid: #2d5a2d;
+  --ks-accent: #2e7d32;
+  --ks-mint: #a5d6a7;
+  --ks-canvas: #f3f9f1;
+  --ks-page: #f5f7f5;
+  --ks-ink: #1a1c19;
+  --ks-ink-strong: #111827;
+  --ks-muted: #8d928b;
+  --ks-line: #e0e5df;
+  --ks-sidebar-width: 240px;
+  --ks-header-height: 72px;
+  --background: var(--ks-page);
+  --foreground: var(--ks-ink);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide scrollbars; keep scroll/wheel/touch behavior */
+.no-scrollbar,
+.overflow-auto,
+.overflow-y-auto,
+.overflow-x-auto,
+.overscroll-contain {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.overflow-auto::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar,
+.overscroll-contain::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

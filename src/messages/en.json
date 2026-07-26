@@ -1,0 +1,38 @@
+{
+  "app": {
+    "brand": "KisanSangam",
+    "adminPortal": "Admin Portal",
+    "controlCenter": "KisanSangam Control Center"
+  },
+  "login": {
+    "title": "Admin Login",
+    "subtitle": "Sign in to manage KisanSangam operations",
+    "heroTitle": "Admin Portal",
+    "heroBody": "Centralized control center for smart agriculture field operations, analytics, and platform management.",
+    "email": "Email Address",
+    "emailPlaceholder": "Enter admin email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter password",
+    "role": "Assign Role",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "submit": "Login to Dashboard",
+    "secureNote": "Secure access only for authorized staff",
+    "footerNote": "Protected admin access • Activity is monitored",
+    "copyright": "© 2024 KisanSangam. All rights reserved.",
+    "features": [
+      "Manage farmers and land owners",
+      "Track subscriptions and payments",
+      "Assign soil testing field operations",
+      "View reports and platform analytics"
+    ]
+  },
+  "dashboard": {
+    "title": "Admin Dashboard",
+    "searchPlaceholder": "Search users, invoices, soil tests...",
+    "exportReport": "Export Report",
+    "thisMonth": "This Month",
+    "urgentActions": "Urgent Actions",
+    "quickActions": "Quick Admin Actions"
+  }
+}
